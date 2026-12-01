@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>David Dimond — dpd.dev</title>
+  <meta name="description" content="Astronomy and machine learning research by David Dimond: STITCH, MIT TESS Astronet transit vetting, raw light-curve foundation models, and archival SETI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="#"><span class="brand-dot"></span>dpd<span>.dev</span></a>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#seti">Archival SETI</a>
+        <a href="#papers">Papers</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero" style="border-top:none;">
+      <div class="hero-kicker">Astronomy &middot; Machine Learning &middot; Detector Forensics</div>
+      <h1><span class="grad-text">David Dimond</span></h1>
+      <p class="hero-lead">
+        Software engineer and independent astrophysics researcher working on <strong>TESS photometric
+        calibration (STITCH)</strong>, <strong>neural exoplanet transit vetting (Astronet / MIT)</strong>,
+        <strong>raw light-curve foundation models</strong>, and <strong>multi-wavelength archival SETI</strong>.
+      </p>
+      <div class="hero-links">
+        <a class="primary-link" href="assets/papers/apogee_nir_laser_seti.pdf" target="_blank" rel="noopener">APOGEE 1550 nm Preprint (PDF) &rarr;</a>
+        <a href="https://github.com/Dpdimondjr/archival-seti" target="_blank" rel="noopener">GitHub (archival-seti)</a>
+        <a href="https://orcid.org/0009-0007-7595-7594" target="_blank" rel="noopener">ORCID</a>
+        <a href="mailto:david@dpd.dev">Email</a>
+      </div>
+    </section>
+
+    <!-- Core Astronomy & ML Projects -->
+    <section id="projects">
+      <div class="sec-label">01 / Core Research</div>
+      <div class="sec-head">
+        <h2>TESS Photometry, Transit Vetting &amp; Foundation Models</h2>
+      </div>
+
+      <div class="project-list">
+
+        <article class="project-row">
+          <div class="proj-top">
+            <h3 class="proj-name">STITCH <span>Sector-To-sector Intercalibration via Trained Conditional Homogenization</span></h3>
+            <span class="tag tag-green">TESS PHOTOMETRY</span>
+          </div>
+          <p class="proj-desc">
+            Removes instrumental flux discontinuities across multi-sector TESS light curves using quiet reference stars,
+            <strong>Gaia RP external flux anchoring</strong>, 120 physical aperture/crowding/strap/flat-field predictors,
+            Histogram Gradient Boosting, and <strong>Conditional Normalizing Flows (CNF102)</strong>.
+          </p>
+          <div class="proj-stats">
+            <span><b>46,669</b> TICs / <b>797,172</b> obs</span>
+            <span>All-sector CV: <b>0.838% &rarr; 0.620%</b></span>
+            <span>Qualified CV: <b>0.784% &rarr; 0.581%</b></span>
+          </div>
+          <details class="fig-drawer">
+            <summary>Inspect figures (2)</summary>
+            <div class="fig-grid">
+              <div class="fig-wrap">
+                <img src="assets/figures/stitch_fig_problem.png" alt="STITCH TESS Sector Discontinuities" loading="lazy" />
+                <div class="fig-cap">Multi-sector TESS flux discontinuities motivating STITCH intercalibration.</div>
+              </div>
+              <div class="fig-wrap">
+                <img src="assets/figures/stitch_fig_detector_heatmap.png" alt="STITCH Detector Spatial Heatmap" loading="lazy" />
+                <div class="fig-cap">Detector-plane spatial flux offset structure mapped across TESS CCDs.</div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <article class="project-row">
+          <div class="proj-top">
+            <h3 class="proj-name">Astronet Transit Vetting <span>MIT TESS Collaboration</span></h3>
+            <span class="tag tag-green">PUBLISHED</span>
+          </div>
+          <p class="proj-desc">
+            Deep-learning triage and vetting of TESS transiting exoplanet candidates in collaboration with MIT,
+            separating genuine planets from eclipsing binaries, background blends, and instrumental systematics
+            using global/local folded transit views and centroid diagnostics.
+          </p>
+          <div class="proj-stats">
+            <span><b>TESS</b> Planet Candidates</span>
+            <span><b>MIT</b> Vetting Collaboration</span>
+          </div>
+        </article>
+
+        <article class="project-row">
+          <div class="proj-top">
+            <h3 class="proj-name">Unfolded <span>Raw Light-Curve Foundation Model</span></h3>
+            <span class="tag tag-amber">ACTIVE</span>
+          </div>
+          <p class="proj-desc">
+            Self-supervised PyTorch foundation models trained directly on <strong>raw, unfolded TESS QLP Full-Frame Image
+            light curves</strong>—learning transferable stellar representations across flares, rotation, binaries, and
+            aperiodic/single transits without periodogram-first phase-folding bias.
+          </p>
+          <div class="proj-stats">
+            <span><b>PyTorch</b> Self-Supervised</span>
+            <span><b>TESS QLP</b> Raw FFI Time Series</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Archival SETI & Detector Forensics Ledger -->
+    <section id="seti">
+      <div class="sec-label">02 / Archival Technosignatures &amp; Detector Forensics</div>
+      <div class="sec-head">
+        <h2>Multi-Wavelength Survey Ledger</h2>
+        <span class="sec-note">230,000+ stars &middot; Click any row to expand figures &amp; forensics</span>
+      </div>
+
+      <div class="ledger">
+
+        <!-- Row 1: APOGEE (Open by default as flagship) -->
+        <details class="ledger-item" open>
+          <summary class="ledger-summary">
+            <div>
+              <div class="ledger-title">SDSS APOGEE DR17 &middot; Near-IR Laser Tomography</div>
+              <div class="ledger-sub">20,674 multi-visit stars &middot; 126,378 visits (incl. 851 hosts &amp; Galactic Center)</div>
+            </div>
+            <div class="ledger-mono hide-sm">1.51–1.70 &mu;m</div>
+            <div class="ledger-mono hide-sm">1.3 kW (11 pc) &ndash; 1 GW (GC)</div>
+            <span class="tag tag-green">NULL &middot; PDF</span>
+          </summary>
+          <div class="ledger-body">
+            <p>
+              First large-scale <em>R</em> &approx; 22,500 spectroscopic search across the dust-penetrating 1550 nm
+              window, calibrated via 120 raw-flux injections. Recovered genuine <strong>H I Br 15</strong> emission on
+              2M17420717&minus;3338308 and closed 100% of 145 shortlist hits via native <code>apVisit</code> / 500 s
+              <code>ap1D</code> exposures—documenting five unflagged (<code>APOGEE_PIXMASK = 0</code>) H2RG artifact
+              modes including an <code>apFlat</code> 2-column gain step and a cosmic-ray persistence decay (&tau; &approx;
+              3.8 min) on Kepler-1498.
+            </p>
+            <a class="inline-btn" href="assets/papers/apogee_nir_laser_seti.pdf" target="_blank" rel="noopener">Open Manuscript PDF (1.16 MB) &rarr;</a>
+            <div class="fig-grid">
+              <div class="fig-wrap">
+                <img src="assets/figures/apogee_deep_fig1_sky_and_limits.png" alt="APOGEE DR17 Sky Map and Sensitivity Limits" loading="lazy" />
+                <div class="fig-cap">Sky distribution and calibrated 1550 nm transmitter power limits (6 pc to 10 kpc).</div>
+              </div>
+              <div class="fig-wrap">
+                <img src="assets/figures/fig2_injection_recovery.png" alt="APOGEE Raw-Flux Injection Recovery" loading="lazy" />
+                <div class="fig-cap">120-trial raw-flux injection-recovery linearity and empirical completeness.</div>
+              </div>
+              <div class="fig-wrap">
+                <img src="assets/figures/apogee_deep_fig2_kepler1498_persistence.png" alt="Kepler-1498 H2RG Persistence" loading="lazy" />
+                <div class="fig-cap">Kepler-1498: H2RG cosmic-ray charge-trap persistence decay at fixed col 924.</div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Row 2: GALAH DR4 -->
+        <details class="ledger-item">
+          <summary class="ledger-summary">
+            <div>
+              <div class="ledger-title">GALAH DR4 &middot; Chemical Twins &amp; Deep Manifold</div>
+              <div class="ledger-sub">1,885 6D co-moving pairs &middot; 169,111 quiet FGK dwarfs &times; 19 elements</div>
+            </div>
+            <div class="ledger-mono hide-sm">0.47–0.79 &mu;m</div>
+            <div class="ledger-mono hide-sm">&lt; 1.8 &times; 10<sup>&minus;5</sup> (&ge;0.002 M<sub>Moon</sub>)</div>
+            <span class="tag tag-green">NULL &middot; ML</span>
+          </summary>
+          <div class="ledger-body">
+            <p>
+              Matched 749,505 GALAH DR4 stars in 6D (97.3% purity vs. RA-shifted null) and trained PyTorch
+              <code>MaskedChemAE</code> + <code>ChemCVAE</code> (beating 1D Z-scores by 5.2&times; PR-AUC on isolated
+              spikes and hitting 0.9999 ROC-AUC on odd-even Z violations). Blindly recovered a solar-twin rocky planet
+              engulfment pair (&Delta;T<sub>eff</sub> = 18 K, &Delta;Li = +0.39), 5 Dwarf Barium AGB binaries, and 734
+              unflagged single-line CCD/telluric glitches.
+            </p>
+            <div class="fig-grid">
+              <div class="fig-wrap">
+                <img src="assets/figures/galah_fig1_wide_binaries_and_tc.png" alt="GALAH Wide Binaries and Engulfment Control" loading="lazy" />
+                <div class="fig-cap">6D co-moving pairs vs. null, bulk twin scatter, and solar-twin engulfment control.</div>
+              </div>
+              <div class="fig-wrap">
+                <img src="assets/figures/deep_manifold_fig1_benchmark_and_anomalies.png" alt="PyTorch Chemical Manifold Benchmark" loading="lazy" />
+                <div class="fig-cap">4-class injection ROC-AUC benchmark and separation of 734 unflagged glitches.</div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Row 3: 100 pc Mid-IR Dyson Search -->
+        <details class="ledger-item">
+          <summary class="ledger-summary">
+            <div>
+              <div class="ledger-title">Gaia &times; 2MASS &times; AllWISE &middot; 100 pc Mid-IR Waste Heat</div>
+              <div class="ledger-sub">25,153 clean FGK dwarfs &middot; PyTorch HeteroscedasticSEDNet</div>
+            </div>
+            <div class="ledger-mono hide-sm">3.4–22.0 &mu;m</div>
+            <div class="ledger-mono hide-sm">&lt; 1.2 &times; 10<sup>&minus;4</sup> (&gamma; &ge; 1%)</div>
+            <span class="tag tag-green">NULL &middot; ML</span>
+          </summary>
+          <div class="ledger-body">
+            <p>
+              Predicted photospheric 3.4–22 &mu;m colors to 0.0257 mag W3 precision (100% Recall@5&sigma; on synthetic
+              0.3–1.0% Dyson swarms). Blindly recovered TW Hya, V4046 Sgr, MP Mus, and <strong>Project Hephaistos II /
+              JWST target Gaia DR3 2315189034144182400</strong>, proved a ~5&times; Galactic-plane (|b| &lt; 5&deg;)
+              ISM cirrus overdensity, and found 0 mature 100 pc FGK stars with &gamma; &ge; 1%.
+            </p>
+            <div class="fig-grid">
+              <div class="fig-wrap">
+                <img src="assets/figures/dyson_ir_fig1_sed_and_limits.png" alt="100 pc Mid-IR Excesses and Dyson Limits" loading="lazy" />
+                <div class="fig-cap">Neural SED excesses across 25,153 stars, Galactic-plane cirrus proof, and 5&sigma; &gamma; limits.</div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Row 4: ESO ESPRESSO / HARPS -->
+        <details class="ledger-item">
+          <summary class="ledger-summary">
+            <div>
+              <div class="ledger-title">ESO ESPRESSO &amp; HARPS &middot; Optical Laser Tomography</div>
+              <div class="ledger-sub">14,817 spectra &middot; 407 planet-runs across 173 confirmed hosts</div>
+            </div>
+            <div class="ledger-mono hide-sm">0.38–0.79 &mu;m</div>
+            <div class="ledger-mono hide-sm">0.12 W (Proxima Cen b)</div>
+            <span class="tag tag-green">NULL</span>
+          </summary>
+          <div class="ledger-body">
+            <p>
+              560-cell 360&deg; orbital-phase RV closure across confirmed exoplanet hosts at <em>R</em> &approx;
+              115,000–140,000, reaching 0.12 W (10 m Tx) on Proxima b. Closed the strongest ESPRESSO candidate directly
+              on raw 92-MP 2D VLT <code>CCD290red</code> twin-slicer frames as a single-slice cosmic ray.
+            </p>
+            <div class="fig-grid">
+              <div class="fig-wrap">
+                <img src="assets/figures/fig1_espresso_sensitivity_limits.png" alt="ESPRESSO Sensitivity Limits" loading="lazy" />
+                <div class="fig-cap">Calibrated optical laser transmitter limits across ESO ESPRESSO/HARPS hosts.</div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Row 5: TESS SPOC -->
+        <details class="ledger-item">
+          <summary class="ledger-summary">
+            <div>
+              <div class="ledger-title">TESS SPOC &middot; Transit Asymmetry &amp; Optical Pulses</div>
+              <div class="ledger-sub">12,543 stars &middot; 33,068 2-min &amp; 20-sec sector files</div>
+            </div>
+            <div class="ledger-mono hide-sm">0.60–1.00 &mu;m</div>
+            <div class="ledger-mono hide-sm">0 FGK stationary pulses</div>
+            <span class="tag tag-green">NULL</span>
+          </summary>
+          <div class="ledger-body">
+            <p>
+              Three-mode search across 2,146 confirmed hosts and 10,397 nearby 35 pc / anomalous TOIs. Recovered
+              gravity-darkened KELT-9 b, polar-spot TOI-3884 b, and 12 Solar-System asteroids via 7-slice 2D Target
+              Pixel File (TPF) motion tracking; all remaining pulses closed as M-dwarf flares.
+            </p>
+            <div class="fig-grid">
+              <div class="fig-wrap">
+                <img src="assets/figures/tess_fig1_survey_summary.png" alt="TESS SPOC Survey Summary" loading="lazy" />
+                <div class="fig-cap">TESS SPOC coverage, transit asymmetry distribution, and pulse vetting summary.</div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Row 6: Gaia DR4 -->
+        <details class="ledger-item">
+          <summary class="ledger-summary">
+            <div>
+              <div class="ledger-title">Gaia DR4 &middot; Gray-Dimming &amp; Dark-Mass Pipeline</div>
+              <div class="ledger-sub">19/19 unit tests passing &middot; XP transmission + epoch astrometry</div>
+            </div>
+            <div class="ledger-mono hide-sm">0.38–0.95 &mu;m</div>
+            <div class="ledger-mono hide-sm" id="dr4-countdown">Dec 2, 2026</div>
+            <span class="tag tag-amber">ARMED</span>
+          </summary>
+          <div class="ledger-body">
+            <p>
+              Turnkey launch-day pipeline ready for Gaia DR4 (Dec 2, 2026 ~12:00 CET) with ESA/AIP mirror fallback,
+              <code>XP_EPOCH_SPECTRUM</code> gray vs. Cardelli ISM dust transmission fitting,
+              <code>EPOCH_ASTROMETRY</code> 2D photocentre blend vetting, and Thiele-Innes dark-mass companion /
+              non-Keplerian acceleration queries within 100 pc.
+            </p>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- Papers & Preprints -->
+    <section id="papers">
+      <div class="sec-label">03 / Writing</div>
+      <div class="sec-head">
+        <h2>Publications &amp; Preprints</h2>
+      </div>
+      <div class="pub-list">
+        <div class="pub-row">
+          <div class="pub-title">[MIT TESS Astronet Transit Vetting Paper — add exact title &amp; ADS/DOI link]</div>
+          <div class="pub-meta">Collaborators incl. D. Dimond &middot; Published &middot; MIT TESS Collaboration</div>
+        </div>
+        <div class="pub-row">
+          <div class="pub-title">A Multi-Epoch Near-Infrared (1.51–1.70 &mu;m) Spectroscopic Search for Narrowband Laser Technosignatures Across 20,674 Stars in SDSS APOGEE DR17</div>
+          <div class="pub-meta">D. Dimond (2026) &middot; Manuscript ready &middot; <a href="assets/papers/apogee_nir_laser_seti.pdf" target="_blank" rel="noopener">PDF (1.16 MB)</a></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 David Dimond &middot; dpd.dev</span>
+      <span>Static HTML / CSS / Canvas</span>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Full resolution figure">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <div id="lightbox-cap" class="lightbox-cap"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
