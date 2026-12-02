@@ -48,7 +48,7 @@
         </a>
         <a class="topic-pill" href="#seti">
           <span class="topic-num">02</span>
-          <span class="topic-text"><strong>Archival SETI</strong><small>6 Surveys &middot; 230k+ Stars</small></span>
+          <span class="topic-text"><strong>Archival SETI</strong><small>6 Surveys &middot; 1.3M+ Stars</small></span>
         </a>
         <a class="topic-pill" href="#papers">
           <span class="topic-num">03</span>
@@ -136,7 +136,7 @@
       <div class="sec-label">02 / Archival Technosignatures &amp; Detector Forensics</div>
       <div class="sec-head">
         <h2>Multi-Wavelength Survey Ledger</h2>
-        <span class="sec-note">230,000+ stars &middot; <a href="https://github.com/Dpdimondjr/archival-seti" target="_blank" rel="noopener">GitHub (archival-seti)</a> &middot; Click any row to expand</span>
+        <span class="sec-note">1.3M+ light curves &amp; spectra &middot; <a href="https://github.com/Dpdimondjr/archival-seti" target="_blank" rel="noopener">GitHub (archival-seti)</a> &middot; Click any row to expand</span>
       </div>
 
       <div class="ledger">
@@ -294,20 +294,33 @@
         <details class="ledger-item">
           <summary class="ledger-summary">
             <div>
-              <div class="ledger-title">Gaia DR4 &middot; Gray-Dimming &amp; Dark-Mass Pipeline</div>
-              <div class="ledger-sub">19/19 unit tests passing &middot; XP transmission + epoch astrometry</div>
+              <div class="ledger-title">Gaia DR4 &middot; Launch-Day Multi-Track Search &amp; Forensics</div>
+              <div class="ledger-sub">1.07M light curves (~101M transits) &middot; 2.39M Ca II lasers &middot; 5.81M VADE &middot; 18M+ orbits/SSOs</div>
             </div>
-            <div class="ledger-mono hide-sm">0.38–0.95 &mu;m</div>
-            <div class="ledger-mono hide-sm" id="dr4-countdown">Dec 2, 2026</div>
-            <span class="tag tag-amber">ARMED</span>
+            <div class="ledger-mono hide-sm">0.33–1.05 &mu;m</div>
+            <div class="ledger-mono hide-sm">&lt; 3 &times; 10<sup>&minus;6</sup> (gray) / 1.25 &times; 10<sup>&minus;6</sup> (Ca II)</div>
+            <span class="tag tag-green">NULL &middot; DAY-1</span>
           </summary>
           <div class="ledger-body">
             <p>
-              Turnkey launch-day pipeline ready for Gaia DR4 (Dec 2, 2026 ~12:00 CET) with ESA/AIP mirror fallback,
-              <code>XP_EPOCH_SPECTRUM</code> gray vs. Cardelli ISM dust transmission fitting,
-              <code>EPOCH_ASTROMETRY</code> 2D photocentre blend vetting, and Thiele-Innes dark-mass companion /
-              non-Keplerian acceleration queries within 100 pc.
+              Launch-day (Dec 2, 2026) sweep via direct CDN77 quadtree Parquet streaming: scanned
+              <strong>1,072,077</strong> 66-month <code>EpochPhotometry</code> light curves plus a volume-complete
+              <strong>20 pc</strong> FGK census (<code>172/172</code> stars; 0 real dips or &gt;5.5% multi-band
+              flashes), <strong>2,394,941</strong> 3-line Ca II IR triplet spectra (<code>ApEmission</code>, 0
+              single-line narrowband lasers), <strong>5,814,134</strong> <code>VADE</code> 18D VAE embeddings,
+              <strong>436,551</strong> Solar System objects (0 interstellar <em>e</em> &ge; 1), <strong>537</strong>
+              SN 1987A SETI Ellipsoid stars, and <strong>18M+</strong> orbital/acceleration/transient solutions.
+              Refuted <strong>HD 57589</strong> (75.6 pc, <code>flag=G</code>, 1.93 M<sub>&odot;</sub> DR4
+              precession-harmonic alias) at &gt;500&sigma; via 27 flat RVS transits, and discovered
+              <strong>TYC 1112-317-1</strong> (82.6 pc) hosting a clean +7.4&sigma; WISE warm debris disk paired with
+              a new DR4 5.1-yr, ~10 M<sub>Jup</sub> astrometric giant planet.
             </p>
+            <div class="fig-grid">
+              <div class="fig-wrap">
+                <img src="assets/figures/gaia_dr4_fig1_day1_overview.png" alt="Gaia DR4 Launch-Day Multi-Track Search and Forensics" loading="lazy" />
+                <div class="fig-cap">All-sky DR4 NssMasses (4.32M) &amp; HD 57589 refutation, achromatic dip plane, and 66-month multi-band occultation light curves.</div>
+              </div>
+            </div>
           </div>
         </details>
 
